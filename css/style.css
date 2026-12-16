@@ -1,0 +1,52 @@
+/* Swiss/International style: one sans typeface, lots of white space, one accent color.
+   Change --accent to brand the site (pull a color from your best map). */
+:root {
+  --accent: #c0392b;
+  --ink: #1a1a1a;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--ink); }
+
+/* Hero banner */
+.hero {
+  background-size: cover;
+  background-position: center;
+  background-color: #444; /* shows if the image is missing */
+}
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  padding: 7rem 0;
+}
+@media (max-width: 575.98px) {      /* xs: shorter hero on phones */
+  .hero-overlay { padding: 4rem 0; }
+}
+
+/* Filter buttons */
+.filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Project cards */
+.card { color: var(--ink); border: 1px solid #e5e5e5; transition: box-shadow .15s; }
+.card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.tag {
+  display: inline-block;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--accent);
+  margin-bottom: .25rem;
+}
+.tools .tag { border: 1px solid var(--accent); border-radius: 2rem; padding: .15rem .6rem; }
+
+.about-photo { max-width: 260px; }
+.map-frame iframe { border: 1px solid #ddd; }
+
+footer a { color: var(--ink); }
