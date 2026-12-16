@@ -1,5 +1,3 @@
-/* Swiss/International style: one sans typeface, lots of white space, one accent color.
-   Change --accent to brand the site (pull a color from your best map). */
 :root {
   --accent: #c0392b;
   --ink: #1a1a1a;
@@ -13,25 +11,22 @@ body {
 a { color: var(--accent); }
 a:hover { color: var(--ink); }
 
-/* Hero banner */
+/* Hero */
 .hero {
   background-size: cover;
   background-position: center;
-  background-color: #444; /* shows if the image is missing */
+  background-color: #444;
 }
 .hero-overlay {
   background: rgba(0, 0, 0, 0.45);
   color: #fff;
   padding: 7rem 0;
 }
-@media (max-width: 575.98px) {      /* xs: shorter hero on phones */
+@media (max-width: 575.98px) { /* phones width */
   .hero-overlay { padding: 4rem 0; }
 }
 
-/* Filter buttons */
-.filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
-
-/* Project cards */
+/* project tiles */
 .card { color: var(--ink); border: 1px solid #e5e5e5; transition: box-shadow .15s; }
 .card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
 .card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
