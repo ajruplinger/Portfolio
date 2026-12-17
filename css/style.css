@@ -101,6 +101,7 @@ a:hover { color: var(--green); text-decoration-thickness: 2px; }
 /* Footer */
 .site-footer { border-top: 3px solid var(--green); }
 .site-footer a { color: var(--green); }
+footer a { text-decoration-color: #276749; text-decoration-thickness: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
