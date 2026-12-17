@@ -1,17 +1,36 @@
 :root {
-  --accent: #c0392b;
-  --ink: #1a1a1a;
+  --green: #1E3B34;
+  --leaf: #9ECBA4;
+  --cream: #F4F0DC;
+  --water: #5B7DB1;
+  --berry: #D8442B;
+  --pixel: "Press Start 2P", monospace;
+  --pixel-soft: "Pixelify Sans", sans-serif;
 }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: var(--ink);
+  color: var(--green);
+  background: var(--cream);
 }
 
-a { color: var(--accent); }
-a:hover { color: var(--ink); }
+h1, h2, h3, .navbar-brand { font-family: var(--pixel); letter-spacing: .02em; }
+h2 { font-size: 1.25rem; line-height: 1.5; }
+h3 { font-size: 1rem; line-height: 1.5; }
 
-/* Hero */
+a { color: var(--green); text-decoration-color: var(--berry); text-underline-offset: .2em; }
+a:hover { color: var(--green); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+
+/* Nav */
+.site-nav { background: var(--cream); border-bottom: 3px solid var(--green); }
+.site-nav .navbar-brand { color: var(--green); font-size: .9rem; }
+.site-nav .nav-link { color: var(--green); font-family: var(--pixel-soft); font-size: 1.05rem; }
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus { color: var(--green); box-shadow: inset 0 -3px 0 var(--berry); }
+@media (max-width: 991.98px) { .site-nav .navbar-brand { font-size: .75rem; } }
+
+/* Hero 
 .hero {
   background-size: cover;
   background-position: center;
@@ -22,26 +41,68 @@ a:hover { color: var(--ink); }
   color: #fff;
   padding: 7rem 0;
 }
-@media (max-width: 575.98px) { /* phones width */
+@media (max-width: 575.98px) {
+  .hero-overlay { padding: 4rem 0; }
+}
+
+*/
+
+.hero {
+  background-size: cover;
+  background-position: center;
+  background-color: var(--green);       /* shows if the image is missing */
+}
+.hero-overlay {
+  background: rgba(30, 59, 52, .72);    /* dark green tint keeps cream text readable */
+  color: var(--cream);
+  padding: 7rem 0;
+}
+.hero-name { font-size: clamp(1.5rem, 5vw, 3rem); line-height: 1.3; margin-bottom: 1rem; }
+@media (max-width: 575.98px) {          /* xs: shorter hero on phones */
   .hero-overlay { padding: 4rem 0; }
 }
 
 /* project tiles */
+.card { color: var(--green); background: #fff; border: 2px solid var(--green); border-radius: .5rem; transition: box-shadow .15s, transform .15s; }
+.card:hover { box-shadow: 6px 6px 0 var(--berry); transform: translate(-2px, -2px); }
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--green); }
+
+/* project tiles 
 .card { color: var(--ink); border: 1px solid #e5e5e5; transition: box-shadow .15s; }
 .card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
 .card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+*/
 
+/* Buttons */
+.btn-brand { background: var(--green); color: var(--cream); border: 2px solid var(--green); }
+.btn-brand:hover, .btn-brand:focus { background: var(--cream); color: var(--green); border-color: var(--berry); }
+.btn-cream { background: var(--cream); color: var(--green); border: 2px solid var(--cream); }
+.btn-cream:hover, .btn-cream:focus { background: var(--green); color: var(--cream); border-color: var(--cream); }
+.btn-outline-cream { color: var(--cream); border: 2px solid var(--cream); }
+.btn-outline-cream:hover, .btn-outline-cream:focus { background: var(--cream); color: var(--green); }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tag {
   display: inline-block;
-  font-size: .75rem;
+  font-family: var(--pixel-soft);
+  font-size: .85rem;
   text-transform: uppercase;
   letter-spacing: .05em;
-  color: var(--accent);
+  color: var(--green);
   margin-bottom: .25rem;
 }
-.tools .tag { border: 1px solid var(--accent); border-radius: 2rem; padding: .15rem .6rem; }
+.tools .tag { border: 2px solid var(--berry); border-radius: 2rem; padding: .1rem .6rem; }
 
-.about-photo { max-width: 260px; }
-.map-frame iframe { border: 1px solid #ddd; }
+/* About */
+.about { background: var(--leaf); }
+.about-photo { max-width: 260px; border: 3px solid var(--green); }
+.map-frame iframe { border: 2px solid var(--green); }
 
-footer a { color: var(--ink); }
+/* Footer */
+.site-footer { border-top: 3px solid var(--green); }
+.site-footer a { color: var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
