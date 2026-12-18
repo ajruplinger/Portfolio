@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lake Mendota Freeze Tracker | Aaron Ruplinger</title>
+  <meta name="description" content="Lake Mendota Freeze Tracker: a tested Python and Java project analyzing 171 winters of Lake Mendota ice records. Ice cover is falling about 2 days per decade.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">Aaron Ruplinger</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="../computer-science.html">Computer Science</a></li>
+          <li class="nav-item"><a class="nav-link" href="../geography.html">Geography</a></li>
+          <li class="nav-item"><a class="nav-link" href="../resume/Aaron_Ruplinger_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <a class="back-link" href="../computer-science.html">← Back to Computer Science</a>
+
+    <header class="mt-3 mb-4">
+      <h1 class="project-title">Lake Mendota Freeze Tracker</h1>
+      <p class="lead mb-2">171 winters of ice records, cleaned, checked against the source, and tested.</p>
+      <ul class="tools list-inline mb-0">
+        <li class="list-inline-item tag">Python</li>
+        <li class="list-inline-item tag">pandas</li>
+        <li class="list-inline-item tag">SciPy</li>
+        <li class="list-inline-item tag">Matplotlib</li>
+        <li class="list-inline-item tag">Java</li>
+        <li class="list-inline-item tag">JUnit 5</li>
+        <li class="list-inline-item tag">pytest</li>
+        <li class="list-inline-item tag">GitHub Actions</li>
+      </ul>
+    </header>
+
+    <figure class="figure-card mb-5">
+      <img src="https://raw.githubusercontent.com/ajruplinger/Lake-Mendota-Freeze-Tracker/main/charts/ice_days.png"
+           alt="Chart of days of ice cover on Lake Mendota per winter from 1855 to 2026, trending downward" class="img-natural">
+      <figcaption><strong>Days of ice cover per winter, 1855–56 to 2025–26</strong></figcaption>
+    </figure>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>The Problem</h2>
+        <p class="statement">The Wisconsin State Climatology Office has recorded when Lake Mendota freezes and thaws for more than 170 years. I wanted to know how much the lake's winters have changed, and I didn't want to just trust the numbers, so the project checks itself against the source at every step.</p>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-4">What I Found</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card"><span class="stat">−2.1 days</span>of ice per decade, about five weeks less over the whole record</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card"><span class="stat">118 → 81</span>average days of ice, first 30 winters vs. the most recent 30</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card"><span class="stat">2 tests agree</span>linear regression (p = 8.3 × 10⁻¹³) and Mann-Kendall (p = 2.2 × 10⁻¹¹)</div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card"><span class="stat">1 source error</span>found in the official record, in the 1998–99 winter</div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-4">
+        <div class="col-12 col-lg-8">
+          <p class="statement">Winter is shrinking from both ends: the lake freezes about 9 days later per century and thaws about 10 days earlier. Individual winters still vary a lot. The trend explains about a quarter of the year-to-year differences (R² = 0.26), and the rest is weather. The most unusual winter was 2001–02, with only 21 days of ice split across two separate freezes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="https://raw.githubusercontent.com/ajruplinger/Lake-Mendota-Freeze-Tracker/main/charts/freeze_thaw_dates.png" alt="Chart of Lake Mendota freeze and thaw dates over time" loading="lazy" class="img-contain">
+            <figcaption><strong>Freeze and thaw dates</strong><br>The lake freezes later and thaws earlier.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="https://raw.githubusercontent.com/ajruplinger/Lake-Mendota-Freeze-Tracker/main/charts/decade_averages.png" alt="Bar chart of average ice cover by decade" loading="lazy" class="img-contain">
+            <figcaption><strong>Average ice cover by decade</strong><br>The decline looks steeper since the 1980s.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="https://raw.githubusercontent.com/ajruplinger/Lake-Mendota-Freeze-Tracker/main/charts/anomalies.png" alt="Chart of winters that were unusually far from the trend" loading="lazy" class="img-contain">
+            <figcaption><strong>Unusual winters</strong><br>Ten winters were more than two standard deviations from the trend.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="stat-card">
+            <h3>Checking the Data</h3>
+            <p>All 171 cleaned winters match the Climatology Office's published totals. For 1998–99, the listed dates work out to 81 days but the published total is 82, so I kept the official number and documented it. If any other winter stops matching, the pipeline stops instead of carrying on.</p>
+            <p class="mb-0">The office's website says the lake averages 102 days of ice, but the full record averages 101.2. It most likely wasn't updated for the two most recent winters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-4">How It Works</h2>
+      <ol class="flow mb-4">
+        <li><strong>Fetch</strong>Downloads the table and saves an untouched copy with where and when it came from. <code>fetch_data.py</code></li>
+        <li><strong>Clean</strong>Adds up frozen periods and checks every winter against the official totals. <code>clean.py</code></li>
+        <li><strong>Analyze</strong>Regression, Mann-Kendall, decade averages, and anomaly detection. <code>analysis.py</code></li>
+        <li><strong>Chart</strong>Draws four charts that can be redrawn without re-downloading. <code>plots.py</code></li>
+        <li><strong>Verify in Java</strong>A separate command-line tool reads the cleaned data and recomputes the key numbers. <code>SeasonQueries</code></li>
+      </ol>
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <p class="statement">The Java tool keeps the winters sorted and finds any year with binary search, at most 8 steps out of 171. It gets the same longest and shortest winters, averages, and decade means as the Python pipeline. There are 29 Python tests and 59 Java tests, and GitHub Actions runs both on every push.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>Design Decisions</h2>
+        <ul class="spec-list statement">
+          <li><strong>Adding up frozen periods.</strong> Eight winters froze, thawed, and froze again. Subtracting the first freeze from the last thaw would count the open water in between, which would give 2001–02 72 days instead of the real 21.</li>
+          <li><strong>Two trend tests.</strong> Linear regression can get pulled around by one extreme winter. Mann-Kendall compares every pair of winters, so an outlier can't skew it, and having both agree makes the result more trustworthy.</li>
+          <li><strong>Anomalies measured from the trend.</strong> Measured from the overall average, almost every recent winter would be flagged just for being recent. Measuring from the trend asks whether a winter was unusual for its time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>What I'd Do Next</h2>
+        <p class="statement">Compare ice cover with Madison's winter temperatures to estimate how many days of ice the lake loses per degree of warming, check whether the shortest winters line up with strong El Niño years, and fit a trend that can bend to test whether the decline really sped up after the 1980s.</p>
+      </div>
+    </section>
+
+    <div class="text-center mb-5">
+      <a class="btn btn-brand btn-lg" href="https://github.com/ajruplinger/Lake-Mendota-Freeze-Tracker" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+
+    <p class="text-center small mb-5">Freeze and thaw records from the <a href="https://climatology.nelson.wisc.edu/first-order-station-climate-data/madison-climate/lake-ice/history-of-ice-freezing-and-thawing-on-lake-mendota/" target="_blank" rel="noopener">Wisconsin State Climatology Office</a> at UW–Madison. The observations are theirs; this project analyzes them.</p>
+
+    <nav class="project-pager d-flex justify-content-between border-top pt-4" aria-label="Project navigation">
+      <a href="campus-route-finder.html">← Previous Project</a>
+      <a href="campus-route-finder.html">Next Project →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 Aaron Ruplinger</span>
+      <span>
+        <a href="https://github.com/ajruplinger" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/ajruplinger" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="mailto:ajruplinger@wisc.edu">Email</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
