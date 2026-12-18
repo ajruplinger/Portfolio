@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#f7f6f2"/>
+  <path d="M800 180v650" stroke="#d8d5ca" stroke-width="4"/>
+  <g fill="#1e3b34" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="800" y="110" font-size="58" font-weight="700">CLIMBING GYMS BY CITY</text>
+    <text x="400" y="270" font-size="54" font-weight="700">DENVER</text>
+    <text x="400" y="330" font-size="38">11 gyms</text>
+    <text x="1200" y="270" font-size="54" font-weight="700">CHICAGO</text>
+    <text x="1200" y="330" font-size="38">15 gyms</text>
+  </g>
+  <defs>
+    <path id="mountain" d="M0 50 20 12l20 38zm30 0L50 0l20 50z"/>
+  </defs>
+  <g fill="#e85d04">
+    <use href="#mountain" x="127" y="390"/>
+    <use href="#mountain" x="221" y="390"/>
+    <use href="#mountain" x="315" y="390"/>
+    <use href="#mountain" x="409" y="390"/>
+    <use href="#mountain" x="503" y="390"/>
+    <use href="#mountain" x="597" y="390"/>
+    <use href="#mountain" x="177" y="500"/>
+    <use href="#mountain" x="271" y="500"/>
+    <use href="#mountain" x="365" y="500"/>
+    <use href="#mountain" x="459" y="500"/>
+    <use href="#mountain" x="553" y="500"/>
+    <use href="#mountain" x="977" y="390"/>
+    <use href="#mountain" x="1071" y="390"/>
+    <use href="#mountain" x="1165" y="390"/>
+    <use href="#mountain" x="1259" y="390"/>
+    <use href="#mountain" x="1353" y="390"/>
+    <use href="#mountain" x="977" y="500"/>
+    <use href="#mountain" x="1071" y="500"/>
+    <use href="#mountain" x="1165" y="500"/>
+    <use href="#mountain" x="1259" y="500"/>
+    <use href="#mountain" x="1353" y="500"/>
+    <use href="#mountain" x="977" y="610"/>
+    <use href="#mountain" x="1071" y="610"/>
+    <use href="#mountain" x="1165" y="610"/>
+    <use href="#mountain" x="1259" y="610"/>
+    <use href="#mountain" x="1353" y="610"/>
+  </g>
+</svg>

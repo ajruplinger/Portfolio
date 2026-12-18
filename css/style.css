@@ -147,9 +147,32 @@ a:hover {
   transform: translate(-2px, -2px);
 }
 
-.card-img-top {
-  aspect-ratio: 4 / 3;
+.image-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+
+.image-frame--left img {
+  object-position: left center;
+}
+
+.image-frame--water img {
+  transform: scale(2.2);
+  transform-origin: center bottom;
+}
+
+.card .image-frame,
+.figure-card .image-frame {
   border-bottom: 2px solid var(--green);
 }
 
@@ -180,8 +203,15 @@ a:hover {
 }
 
 .about-photo {
-  max-width: 260px;
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 280px;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: center 38%;
   border: 3px solid var(--green);
+  border-radius: 0;
 }
 
 .map-frame iframe {
@@ -247,13 +277,6 @@ footer a {
   border-radius: .5rem;
   overflow: hidden;
   height: 100%;
-}
-
-.figure-card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-bottom: 2px solid var(--green);
 }
 
 .figure-card figcaption {
