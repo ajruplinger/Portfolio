@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Basemap | Aaron Ruplinger</title>
-  <meta name="description" content="A custom Mapbox Studio basemap by Aaron Ruplinger, styled by zoom level.">
+  <title>Route 572: A Pokémon Black 2 &amp; White 2 Basemap | Aaron Ruplinger</title>
+  <meta name="description" content="Route 572, a custom Mapbox basemap of Madison, Wisconsin styled after Pokémon Black 2 and White 2, with pixel textures and typography across zoom levels.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- note the ../ : this page lives one folder down -->
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
 
   <nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="../index.html">Aaron Ruplinger</a>
+      <a class="navbar-brand" href="../index.html">Aaron Ruplinger</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -21,9 +24,9 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="../computer%20science/computer-science.html">Computer Science</a></li>
-          <li class="nav-item"><a class="nav-link" href="geography.html">Geography</a></li>
-          <li class="nav-item"><a class="nav-link" href="../resume/Aaron Ruplinger Resume.pdf" target="_blank">Résumé</a></li>
+          <li class="nav-item"><a class="nav-link" href="../computer-science.html">Computer Science</a></li>
+          <li class="nav-item"><a class="nav-link" href="../geography.html">Geography</a></li>
+          <li class="nav-item"><a class="nav-link" href="../resume/Aaron_Ruplinger_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
         </ul>
       </div>
     </div>
@@ -31,59 +34,154 @@
 
   <main class="container py-5">
 
-    <!-- Title + tools (full width) -->
-    <div class="row mb-4">
-      <div class="col-12">
-        <h1>Pokémon Basemap</h1>
-        <ul class="list-inline tools">
-          <li class="list-inline-item tag">Mapbox Studio</li>
-          <li class="list-inline-item tag">Adobe Illustrator</li>
-          <li class="list-inline-item tag">TOOL 3</li>
-        </ul>
-      </div>
-    </div>
+    <a class="back-link" href="../geography.html">← Back to Geography</a>
 
-    <!-- Live map: full width; ratio keeps it from collapsing on phones -->
-    <div class="row mb-5">
-      <div class="col-12">
-        <div class="ratio ratio-16x9 map-frame">
-          <!-- Mapbox Studio: Share > Third party > copy the iframe/embed URL -->
-          <iframe src="PASTE-YOUR-MAPBOX-SHARE-URL" title="Pokémon Basemap, interactive" loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
+    <header class="mt-3 mb-4">
+      <h1 class="project-title">Route 572: A Pokémon Black 2 &amp; White 2 Basemap</h1>
+      <ul class="tools list-inline mb-0">
+        <li class="list-inline-item tag">Mapbox Studio</li>
+        <li class="list-inline-item tag">OpenStreetMap</li>
+        <li class="list-inline-item tag">HTML / CSS / JavaScript</li>
+        <li class="list-inline-item tag">Geography 572 · Lab 3</li>
+      </ul>
+    </header>
 
-    <!-- Artist's statement: centered 8 of 12 cols on desktop, full width on phones -->
-    <div class="row mb-5">
-      <div class="col-12 col-lg-8 offset-lg-2">
+    <iframe class="embed-frame" src="https://api.mapbox.com/styles/v1/ajruplinger/cmwk0uadn026b01s6078r2eoi.html?title=view&access_token=pk.eyJ1IjoiYWpydXBsaW5nZXIiLCJhIjoiY213NG00Z3dyMDdwdjJ5cTEzd3o2amJwYSJ9.n6i-O1RS5G9au3U7ejVYGA&zoomwheel=true&fresh=true#11/43.075/-89.4" title="Interactive Route 572 basemap of Madison, Wisconsin" loading="lazy" allowfullscreen></iframe>
+
+    <section class="row justify-content-center my-5">
+      <div class="col-12 col-lg-8">
         <h2>Artist's Statement</h2>
-        <p>Context: what the map is for and who it's for.</p>
-        <p>Design: the key choices (palette, type, how the style changes by zoom level) and why.</p>
-        <p>What you'd do next / what you learned.</p>
+        <p class="statement">Route 572 recreates the look of Pokémon Black 2 &amp; White 2, the first Pokémon game I played and still my favorite, as a working basemap of Madison, Wisconsin. I wanted the map to feel like walking through the game's overworld while still reading as a real map of real places.</p>
+        <p class="statement">I started by breaking down three overworld areas from the game, Striaton City, Icirrus City, and Route 20, into a spec sheet of colors, textures, and type. I then built the style in Mapbox Studio on OpenStreetMap data: forest, water, and grass use pixel textures adapted from fan-made B/W tilesets, labels use the pixel fonts Press Start 2P and Pixelify Sans, and the palette comes from the game's greens, creams, and blues. The style changes across zoom levels so it works from the continental scale down to a single neighborhood.</p>
+        <p class="statement">The hardest design problem was getting the textures to feel like the game. Mapbox can't place individual pixel sprites, so I used repeating tiles adapted from fan-made B/W tilesets and set them to appear only at higher zoom levels, so the map stays clean when zoomed out.</p>
       </div>
-    </div>
+    </section>
 
-    <div class="row mb-5">
-      <div class="col-12">
-        <figure class="figure w-100">
-          <img src="../img/scale2_region.png" class="figure-img img-fluid rounded" alt="Pokémon-themed regional basemap">
-          <figcaption class="figure-caption">Regional view of the basemap.</figcaption>
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>Design Process</h2>
+        <p class="statement">These three locations from the game set the rules for the whole map.</p>
+      </div>
+    </section>
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <figure class="figure-card">
+          <img src="../img/striaton.webp" alt="Striaton City overworld from Pokémon Black 2 and White 2" loading="lazy">
+          <figcaption><strong>Striaton City</strong><br>Source for the urban look: gray paved plazas, building footprints, and the way paths and water meet. It guided my road, building, and pavement colors.</figcaption>
+        </figure>
+      </div>
+      <div class="col-12 col-md-4">
+        <figure class="figure-card">
+          <img src="../img/icirrus.webp" alt="Icirrus City overworld from Pokémon Black 2 and White 2" loading="lazy">
+          <figcaption><strong>Icirrus City</strong><br>Source for the water: bright blue ponds with clear shorelines and wooden bridges. It guided my water color, shoreline edge, and ripple texture.</figcaption>
+        </figure>
+      </div>
+      <div class="col-12 col-md-4">
+        <figure class="figure-card">
+          <img src="../img/route20.webp" alt="Route 20 overworld from Pokémon Black 2 and White 2" loading="lazy">
+          <figcaption><strong>Route 20</strong><br>Source for the natural landscape: rows of dark teal pines, mint grass, and tan dirt paths. It guided my forest pattern, land colors, and path color.</figcaption>
         </figure>
       </div>
     </div>
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h3 class="mt-3">Specs and where they appear</h3>
+        <ul class="spec-list statement">
+          <li><strong>Color:</strong> A limited palette of the game's mint and teal greens, tan paths, cream, and saturated blue → mint land and parks at the city scale, dark teal forest, tan roads, and a deeper blue for water so it still reads in grayscale.</li>
+          <li><strong>Texture:</strong> Tiled pixel patterns instead of flat fills, taken from the game's tiles → tree rows in forests, rippled water in lakes, and grass patterns in parks, all appearing as you zoom in.</li>
+          <li><strong>Type:</strong> Pixel fonts, with Press Start 2P for the largest labels and Pixelify Sans for everything else, in dark teal with a cream outline → country, state, city, and park labels.</li>
+          <li><strong>Form:</strong> Blocky, squared linework with a darker edge on every road, like a tile map → roads, borders, and building footprints, with rounded corners only on paths.</li>
+          <li><strong>Naming:</strong> Game-style place names → Devil's Lake is labeled "Spirit Lake."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Four places at the same scale (2x2 on desktop, stacked on phones) -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Four Places at the Same Scale</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/loc1_capitol.png" alt="Route 572 map of Capitol Square in downtown Madison" loading="lazy">
+            <figcaption><strong>Capitol Square, Madison</strong><br>Downtown, where dense buildings test the building texture.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/loc2_universitybay.png" alt="Route 572 map of University Bay on Lake Mendota with Picnic Point" loading="lazy">
+            <figcaption><strong>University Bay, Lake Mendota</strong><br>Water and shoreline next to campus, with Picnic Point in frame.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/loc3_spiritlake.png" alt="Route 572 map of Devil's Lake State Park, labeled Spirit Lake" loading="lazy">
+            <figcaption><strong>Devil's Lake State Park</strong><br>Labeled "Spirit Lake," with forest and water textures together.</figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/loc4_rural.png" alt="Route 572 map of farmland near Mount Horeb" loading="lazy">
+            <figcaption><strong>Farmland near Mount Horeb</strong><br>Rural land where grass and field textures carry the map.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The map at four scales (2x2 on desktop, stacked on phones) -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">The Map at Four Scales</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/scale3_global.png" alt="Route 572 at the continental scale" loading="lazy">
+            <figcaption><strong>Continental scale</strong></figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/scale2_region.png" alt="Route 572 at the regional scale" loading="lazy">
+            <figcaption><strong>Regional scale</strong></figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/scale1_city.png" alt="Route 572 at the city scale" loading="lazy">
+            <figcaption><strong>City scale</strong></figcaption>
+          </figure>
+        </div>
+        <div class="col-12 col-md-6">
+          <figure class="figure-card">
+            <img src="../img/scale4_local.png" alt="Route 572 at the local scale" loading="lazy">
+            <figcaption><strong>Local scale</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <div class="text-center mb-5">
-      <a class="btn btn-dark btn-lg" href="PASTE-YOUR-MAPBOX-SHARE-URL" target="_blank">View Live Map</a>
+      <a class="btn btn-brand btn-lg me-2 mb-2" href="https://api.mapbox.com/styles/v1/ajruplinger/cmwk0uadn026b01s6078r2eoi.html?title=view&access_token=pk.eyJ1IjoiYWpydXBsaW5nZXIiLCJhIjoiY213NG00Z3dyMDdwdjJ5cTEzd3o2amJwYSJ9.n6i-O1RS5G9au3U7ejVYGA&zoomwheel=true&fresh=true#11/43.075/-89.4" target="_blank" rel="noopener">View Live Map</a>
+      <a class="btn btn-cream btn-lg mb-2" style="border-color:var(--green)" href="https://ajruplinger.github.io/Pokemon-Basemap/" target="_blank" rel="noopener">Full Project Page</a>
     </div>
 
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>Credits</h2>
+        <p>Built with Mapbox Studio on OpenStreetMap data. Style inspired by Pokémon Black 2 &amp; White 2. Forest, water, and grass textures adapted from fan-made B/W tilesets by भाग्य ज्योति and chimcharsfireworks. Fonts: Press Start 2P and Pixelify Sans via Google Fonts.</p>
+      </div>
+    </section>
+
+    <nav class="project-pager d-flex justify-content-between border-top pt-4" aria-label="Project navigation">
+      <a href="where-to-study-uw-madison.html">← Previous Project</a>
+      <a href="more-gyms-no-more-rock.html">Next Project →</a>
+    </nav>
   </main>
 
-  <footer class="py-4 border-top">
+  <footer class="site-footer py-4">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
       <span>&copy; 2026 Aaron Ruplinger</span>
       <span>
-        <a href="https://github.com/ajruplinger" target="_blank">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/ajruplinger" target="_blank">LinkedIn</a> ·
+        <a href="https://github.com/ajruplinger" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/ajruplinger" target="_blank" rel="noopener">LinkedIn</a> ·
         <a href="mailto:ajruplinger@wisc.edu">Email</a>
       </span>
     </div>
