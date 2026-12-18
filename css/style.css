@@ -38,6 +38,7 @@ a:hover { color: var(--green); text-decoration-thickness: 2px; }
 
 .hero-overlay {
   background: rgba(30, 59, 52, .72); 
+  color: var(--cream);
   padding: 7rem 0;
 }
 .hero-name { font-size: clamp(1.5rem, 5vw, 3rem); line-height: 1.3; margin-bottom: 1rem; }
