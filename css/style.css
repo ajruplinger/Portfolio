@@ -279,6 +279,12 @@ footer a {
   height: 100%;
 }
 
+.figure-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .figure-card figcaption {
   padding: .75rem 1rem;
   font-size: .95rem;
