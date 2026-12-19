@@ -60,7 +60,7 @@
     <section class="row justify-content-center mb-5">
       <div class="col-12 col-lg-8">
         <h2>The Problem</h2>
-        <p class="statement">The Wisconsin State Climatology Office has recorded when Lake Mendota freezes and thaws for more than 170 years. I wanted to know how much the lake's winters have changed, and I didn't want to just trust the numbers, so the project checks itself against the source at every step.</p>
+        <p class="statement">The Wisconsin State Climatology Office has recorded when Lake Mendota freezes and thaws for more than 170 years. I wanted to know how much the lake's winters have changed.</p>
       </div>
     </section>
 
@@ -70,12 +70,12 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="stat-card">
             <strong class="stat">−2.1 days</strong>
-            <p>Lost per decade on average—about five weeks across the full record.</p>
+            <p>Lost per decade on average, or about five weeks across the full record.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
           <div class="stat-card">
-            <strong class="stat">118 → 81 days</strong>
+            <strong class="stat">118 days → 81 days</strong>
             <p>Average ice cover in the first 30 winters compared with the most recent 30.</p>
           </div>
         </div>
@@ -94,7 +94,7 @@
       </div>
       <div class="row justify-content-center mt-4">
         <div class="col-12 col-lg-8">
-          <p class="statement">The lake is losing ice from both ends of winter: it freezes about 9 days later per century and thaws about 10 days earlier. Weather still drives much of the year-to-year variation; the long-term trend accounts for about a quarter of it (R² = 0.26). The most unusual winter was 2001–02, with just 21 days of ice across two separate freeze periods.</p>
+          <p class="statement">The lake is losing ice from from freezing later and thawing earlier. It freezes about 9 days later per century and thaws about 10 days earlier. Weather still drives much of the year-to-year variation which the long-term trend accounts for about a quarter of it (R² = 0.26). The most unusual winter was 2001–02, with just 21 days of ice across two separate freeze periods.</p>
         </div>
       </div>
     </section>
@@ -122,7 +122,7 @@
         <div class="col-12 col-md-6">
           <div class="stat-card">
             <h3>Checking the Data</h3>
-            <p>All 171 cleaned winters match the Climatology Office's published totals. For 1998–99, the listed dates work out to 81 days but the published total is 82, so I kept the official number and documented it. If any other winter stops matching, the pipeline stops instead of carrying on.</p>
+            <p>All 171 cleaned winters match the Climatology Office's published totals. For 1998-99, the listed dates work out to 81 days but the published total is 82, so I kept the official number and documented it. If any other winter stops matching, the pipeline stops instead of carrying on.</p>
             <p class="mb-0">The office's website says the lake averages 102 days of ice, but the full record averages 101.2. It most likely wasn't updated for the two most recent winters.</p>
           </div>
         </div>
@@ -160,7 +160,7 @@
       </ol>
       <div class="row justify-content-center">
         <div class="col-12 col-lg-8">
-          <p class="statement">The Java tool keeps the winters sorted and finds any year with binary search, at most 8 steps out of 171. It gets the same longest and shortest winters, averages, and decade means as the Python pipeline. There are 29 Python tests and 59 Java tests, and GitHub Actions runs both on every push.</p>
+          <p class="statement">The Java tool keeps the winters sorted and finds any year with binary search. It gets the same longest and shortest winters, averages, and decade means as the Python pipeline. There are 29 Python tests and 59 Java tests, and GitHub Actions runs both on every push.</p>
         </div>
       </div>
     </section>

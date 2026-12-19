@@ -72,19 +72,19 @@
         <div class="col-12 col-md-6 col-lg-3">
           <div class="stat-card">
             <strong class="stat">My own graph</strong>
-            <p>An adjacency-list graph and Dijkstra's algorithm written from scratch in Java, not a library.</p>
+            <p>An adjacency-list graph and Dijkstra's algorithm written from scratch in Java.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
           <div class="stat-card">
             <strong class="stat">1.4 m/s</strong>
-            <p>Walking speed used to turn each distance into walking time, the cost the algorithm minimizes.</p>
+            <p>Walking speed used to turn each distance into walking time.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
           <div class="stat-card">
             <strong class="stat">50+ tests</strong>
-            <p>JUnit 5 tests for every class, including end-to-end tests against a real running server.</p>
+            <p>50 JUnit 5 tests for every class, including end-to-end tests against a real running server.</p>
           </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
@@ -151,9 +151,9 @@
       <div class="col-12 col-lg-8">
         <h2>Design Decisions</h2>
         <ul class="spec-list statement">
-          <li><strong>Dijkstra's algorithm.</strong> Every edge cost is positive and I need the fastest route between one pair of buildings, which is exactly what Dijkstra's does. It uses a priority queue with lazy deletion: a building can be in the queue more than once, and outdated entries are skipped when they come out.</li>
+          <li><strong>Dijkstra's algorithm.</strong> Every edge cost is positive and I need the fastest route between one pair of buildings, which is exactly what Dijkstra's does. It uses a priority queue with lazy deletion.</li>
           <li><strong>Haversine distances.</strong> Latitude and longitude are angles on a sphere, so distances account for Earth's curvature instead of treating coordinates as flat x/y values.</li>
-          <li><strong>Tests that catch the wrong algorithm.</strong> The routing tests use a small map where the fastest route is deliberately not the one with the fewest stops, so an algorithm that only counts stops would fail. The server tests start a real server on a free port and send it real requests.</li>
+          <li><strong>Tests that catch the wrong algorithm.</strong> The routing tests use a small map where the fastest route is deliberately not the one with the fewest stops, so an algorithm that only counts stops would fail. The server tests start a real server on a free port and sends it requests.</li>
         </ul>
       </div>
     </section>
