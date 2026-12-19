@@ -68,21 +68,33 @@
       <h2 class="text-center mb-4">What I Found</h2>
       <div class="row g-3">
         <div class="col-12 col-md-6 col-lg-3">
-          <div class="stat-card"><span class="stat">−2.1 days</span>of ice per decade, about five weeks less over the whole record</div>
+          <div class="stat-card">
+            <strong class="stat">−2.1 days</strong>
+            <p>Lost per decade on average—about five weeks across the full record.</p>
+          </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
-          <div class="stat-card"><span class="stat">118 → 81</span>average days of ice, first 30 winters vs. the most recent 30</div>
+          <div class="stat-card">
+            <strong class="stat">118 → 81 days</strong>
+            <p>Average ice cover in the first 30 winters compared with the most recent 30.</p>
+          </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
-          <div class="stat-card"><span class="stat">2 tests agree</span>linear regression (p = 8.3 × 10⁻¹³) and Mann-Kendall (p = 2.2 × 10⁻¹¹)</div>
+          <div class="stat-card">
+            <strong class="stat">2 tests agree</strong>
+            <p>Linear regression (<em>p</em> = 8.3 × 10⁻¹³) and Mann–Kendall (<em>p</em> = 2.2 × 10⁻¹¹) both show a downward trend.</p>
+          </div>
         </div>
         <div class="col-12 col-md-6 col-lg-3">
-          <div class="stat-card"><span class="stat">1 source error</span>found in the official record, in the 1998–99 winter</div>
+          <div class="stat-card">
+            <strong class="stat">1 record discrepancy</strong>
+            <p>For 1998–99, the dates add up to 81 days while the published total is 82.</p>
+          </div>
         </div>
       </div>
       <div class="row justify-content-center mt-4">
         <div class="col-12 col-lg-8">
-          <p class="statement">Winter is shrinking from both ends: the lake freezes about 9 days later per century and thaws about 10 days earlier. Individual winters still vary a lot. The trend explains about a quarter of the year-to-year differences (R² = 0.26), and the rest is weather. The most unusual winter was 2001–02, with only 21 days of ice split across two separate freezes.</p>
+          <p class="statement">The lake is losing ice from both ends of winter: it freezes about 9 days later per century and thaws about 10 days earlier. Weather still drives much of the year-to-year variation; the long-term trend accounts for about a quarter of it (R² = 0.26). The most unusual winter was 2001–02, with just 21 days of ice across two separate freeze periods.</p>
         </div>
       </div>
     </section>
@@ -120,11 +132,31 @@
     <section class="mb-5">
       <h2 class="text-center mb-4">How It Works</h2>
       <ol class="flow mb-4">
-        <li><strong>Fetch</strong>Downloads the table and saves an untouched copy with where and when it came from. <code>fetch_data.py</code></li>
-        <li><strong>Clean</strong>Adds up frozen periods and checks every winter against the official totals. <code>clean.py</code></li>
-        <li><strong>Analyze</strong>Regression, Mann-Kendall, decade averages, and anomaly detection. <code>analysis.py</code></li>
-        <li><strong>Chart</strong>Draws four charts that can be redrawn without re-downloading. <code>plots.py</code></li>
-        <li><strong>Verify in Java</strong>A separate command-line tool reads the cleaned data and recomputes the key numbers. <code>SeasonQueries</code></li>
+        <li>
+          <strong>Fetch</strong>
+          <p>Downloads the source table and saves an untouched copy with its source and retrieval date.</p>
+          <code>fetch_data.py</code>
+        </li>
+        <li>
+          <strong>Clean</strong>
+          <p>Adds up separate frozen periods and checks every winter against the official totals.</p>
+          <code>clean.py</code>
+        </li>
+        <li>
+          <strong>Analyze</strong>
+          <p>Calculates the trend, runs the Mann–Kendall test, and finds decade averages and unusual winters.</p>
+          <code>analysis.py</code>
+        </li>
+        <li>
+          <strong>Chart</strong>
+          <p>Builds four charts from the cleaned data without downloading it again.</p>
+          <code>plots.py</code>
+        </li>
+        <li>
+          <strong>Verify in Java</strong>
+          <p>A separate command-line tool reads the cleaned data and recomputes the key results.</p>
+          <code>SeasonQueries</code>
+        </li>
       </ol>
       <div class="row justify-content-center">
         <div class="col-12 col-lg-8">
