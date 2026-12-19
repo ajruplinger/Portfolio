@@ -166,6 +166,10 @@ a:hover {
   object-position: left center;
 }
 
+.image-frame--lathrop img {
+  object-position: 6% center;
+}
+
 .image-frame--water img {
   transform: scale(2.2);
   transform-origin: center bottom;

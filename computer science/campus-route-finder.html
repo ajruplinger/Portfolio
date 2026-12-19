@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Route Finder | Aaron Ruplinger</title>
-  <meta name="description" content="A Java and ArcGIS web application that finds the fastest walking route between UW–Madison buildings.">
+  <meta name="description" content="Campus Route Finder: a Java and ArcGIS web app that finds the fastest walking route between UW–Madison buildings using my own graph and Dijkstra's algorithm.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -12,6 +13,7 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body>
+
   <nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
       <a class="navbar-brand" href="../index.html">Aaron Ruplinger</a>
@@ -22,47 +24,163 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="computer-science.html" aria-current="page">Computer Science</a></li>
+          <li class="nav-item"><a class="nav-link" href="computer-science.html">Computer Science</a></li>
           <li class="nav-item"><a class="nav-link" href="../geography/geography.html">Geography</a></li>
-          <li class="nav-item"><a class="nav-link" href="../resume/Aaron Ruplinger Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+          <li class="nav-item"><a class="nav-link" href="../resume/Aaron%20Ruplinger%20Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <main class="container py-5">
+
     <a class="back-link" href="computer-science.html">← Back to Computer Science</a>
 
     <header class="mt-3 mb-4">
       <h1 class="project-title">Campus Route Finder</h1>
-      <p class="lead mb-2">The fastest walking route between UW–Madison buildings.</p>
+      <p class="lead mb-2">The fastest walking route between any two UW–Madison buildings, drawn on an interactive map.</p>
       <ul class="tools list-inline mb-0">
         <li class="list-inline-item tag">Java</li>
         <li class="list-inline-item tag">Dijkstra's algorithm</li>
+        <li class="list-inline-item tag">Python</li>
+        <li class="list-inline-item tag">JavaScript</li>
         <li class="list-inline-item tag">ArcGIS Maps SDK</li>
-        <li class="list-inline-item tag">JUnit 5</li>
         <li class="list-inline-item tag">OpenStreetMap</li>
+        <li class="list-inline-item tag">Gson</li>
+        <li class="list-inline-item tag">JUnit 5</li>
       </ul>
     </header>
 
     <figure class="figure-card mb-5">
       <div class="image-frame image-frame--left">
-        <img src="../img/campusroutefinder.png" alt="Campus Route Finder showing a walking route from Memorial Library to Morgridge Hall">
+        <img src="../img/campusroutefinder.png" alt="Campus Route Finder showing a walking route from Memorial Library to Morgridge Hall, with walking time and distance for each segment">
       </div>
-      <figcaption><strong>Route from Memorial Library to Morgridge Hall</strong><br>The map shows the full route, total walking time and distance, and the time and distance for each segment.</figcaption>
+      <figcaption><strong>Route from Memorial Library to Morgridge Hall</strong><br>The map shows the full route, the total walking time and distance, and the time and distance for each segment.</figcaption>
     </figure>
 
     <section class="row justify-content-center mb-5">
       <div class="col-12 col-lg-8">
-        <h2>How It Works</h2>
-        <p class="statement">The app models campus buildings as nodes in a graph and nearby connections as edges. A Java backend runs Dijkstra's algorithm with walking time as the edge cost, then returns the route and segment details as JSON. The browser displays the route on an interactive ArcGIS map.</p>
-        <p class="statement">A data pipeline builds the campus graph from OpenStreetMap building locations. The route finder and graph components are covered by JUnit tests, including a test where the fastest route is deliberately not the one with the fewest stops.</p>
+        <h2>The Problem</h2>
+        <p class="statement">UW–Madison's campus is big, and getting between classes on time means knowing the fastest way across it. Campus Route Finder lets you pick a starting and ending building, by typing a name or choosing from a list, and draws the fastest walking route on a map with the time and distance for the whole trip and for every segment.</p>
+        <p class="statement">It started as a group project in a computer science course that used graphs, hash tables, and Dijkstra's algorithm. I rebuilt it from scratch on my own, adding real coordinates, a data pipeline from OpenStreetMap, a JSON API, a full test suite, and an ArcGIS map.</p>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-4">At a Glance</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card">
+            <strong class="stat">My own graph</strong>
+            <p>An adjacency-list graph and Dijkstra's algorithm written from scratch in Java, not a library.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card">
+            <strong class="stat">1.4 m/s</strong>
+            <p>Walking speed used to turn each distance into walking time, the cost the algorithm minimizes.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card">
+            <strong class="stat">50+ tests</strong>
+            <p>JUnit 5 tests for every class, including end-to-end tests against a real running server.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="stat-card">
+            <strong class="stat">2 endpoints</strong>
+            <p>A JSON API that works on its own, without the map front end.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5">
+      <h2 class="text-center mb-4">How It Works</h2>
+      <ol class="flow mb-4">
+        <li>
+          <strong>Data</strong>
+          <p>A Python script downloads every named campus building from OpenStreetMap and connects each one to its nearest neighbors.</p>
+          <code>build_campus_data.py</code>
+        </li>
+        <li>
+          <strong>Graph</strong>
+          <p>Reads the building and connection CSVs into a graph, with distances from the haversine formula.</p>
+          <code>GraphLoader</code>
+        </li>
+        <li>
+          <strong>Route</strong>
+          <p>Runs Dijkstra's algorithm with walking time as the edge cost.</p>
+          <code>RouteFinder</code>
+        </li>
+        <li>
+          <strong>Serve</strong>
+          <p>A small Java HTTP server answers API requests with JSON and serves the web page.</p>
+          <code>RouteServer</code>
+        </li>
+        <li>
+          <strong>Map</strong>
+          <p>The browser asks the API for a route and draws it with the ArcGIS Maps SDK.</p>
+          <code>map.js</code>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mb-5">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="stat-card">
+            <h3>The API</h3>
+            <p><code>GET /api/locations</code> returns every building with its ID, name, latitude, and longitude.</p>
+            <p><code>GET /api/route?from=ID&amp;to=ID</code> returns the stops in order, the meters and seconds for each segment, and the totals.</p>
+            <p class="mb-0">Errors come back as JSON with the right status: 400 for a missing parameter, 404 for a building that doesn't exist, and 500 for anything unexpected.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="stat-card">
+            <h3>Security</h3>
+            <p>The file server only sends files from inside the web folder and blocks path-traversal tricks like <code>/../</code>, which could otherwise read any file on the computer running the server.</p>
+            <p class="mb-0">JSON is generated with Gson, so text is always escaped, and the page only inserts text with <code>textContent</code>, never <code>innerHTML</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>Design Decisions</h2>
+        <ul class="spec-list statement">
+          <li><strong>Dijkstra's algorithm.</strong> Every edge cost is positive and I need the fastest route between one pair of buildings, which is exactly what Dijkstra's does. It uses a priority queue with lazy deletion: a building can be in the queue more than once, and outdated entries are skipped when they come out.</li>
+          <li><strong>Haversine distances.</strong> Latitude and longitude are angles on a sphere, so distances account for Earth's curvature instead of treating coordinates as flat x/y values.</li>
+          <li><strong>Tests that catch the wrong algorithm.</strong> The routing tests use a small map where the fastest route is deliberately not the one with the fewest stops, so an algorithm that only counts stops would fail. The server tests start a real server on a free port and send it real requests.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>Limitations</h2>
+        <ul class="spec-list statement">
+          <li>Routes go from building to building in straight lines, so a route can cut through other buildings instead of following sidewalks.</li>
+          <li>Each building is connected to its 4 nearest neighbors, so some routes take extra zig-zags.</li>
+          <li>Walking speed is the same everywhere, so hills like Bascom Hill don't slow the route down.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-8">
+        <h2>What I'd Do Next</h2>
+        <p class="statement">Route on OpenStreetMap's real sidewalk network instead of building to building, slow the walking speed on hills with Tobler's hiking function, let people click buildings on the map to choose their start and end, and try A* search for faster point-to-point routing.</p>
       </div>
     </section>
 
     <div class="text-center mb-5">
       <a class="btn btn-brand btn-lg" href="https://github.com/ajruplinger/Campus-Route-Finder" target="_blank" rel="noopener">View on GitHub</a>
     </div>
+
+    <p class="text-center small mb-5">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License. Basemap and map library by <a href="https://developers.arcgis.com/javascript/" target="_blank" rel="noopener">Esri</a>.</p>
 
     <nav class="project-pager d-flex justify-content-between border-top pt-4" aria-label="Project navigation">
       <a href="computer-science.html">← Back to Computer Science</a>
